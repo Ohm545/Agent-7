@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Visualization Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/konva@8/konva.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Data Structure & Algorithm Visualizer</h1>
+            <p>Visualize algorithms with Konva.js and GSAP animations</p>
+        </header>
+        <div class="main-content">
+            <div class="input-section">
+                <textarea id="problemInput" placeholder="Enter your DSA problem"></textarea>
+                <button id="generateBtn">Generate Visualization</button>
+            </div>
+            
+            <div class="visualization-section">
+                <!-- Mode Selector -->
+                <div class="mode-selector">
+                    <button id="autoModeBtn" class="active">
+                        <i class="fas fa-play-circle"></i> Auto Play
+                    </button>
+                    <button id="manualModeBtn">
+                        <i class="fas fa-step-forward"></i> Step-by-Step
+                    </button>
+                </div>
+                
+                <div id="canvas-container">
+                    <div id="container"></div>
+                </div>
+                
+                <!-- Auto Mode Controls -->
+                <div id="autoControls" class="controls">
+                    <button id="playBtn" disabled>
+                        <i class="fas fa-play"></i> Play
+                    </button>
+                    <button id="pauseBtn" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button id="audioToggle">
+                        <i class="fas fa-volume-up"></i> Audio
+                    </button>
+                    <div class="speed-control">
+                        <label for="speedSlider">Speed:</label>
+                        <input type="range" id="speedSlider" min="0.5" max="3" step="0.1" value="1">
+                        <span id="speedValue">1x</span>
+                    </div>
+                    <button id="resetBtn" disabled>
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                <div id="manualControls" class="controls" style="display:none;">
+                    <button id="prevStepBtn" disabled>
+                        <i class="fas fa-step-backward"></i> Back
+                    </button>
+                    <span id="stepIndicator">Step 1 of 1</span>
+                    <button id="nextStepBtn" disabled>
+                        <i class="fas fa-step-forward"></i> Next
+                    </button>
+                    <button id="explainStepBtn">
+                        <i class="fas fa-info-circle"></i> Explain
+                    </button>
+                    <button id="resetManualBtn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+            <audio id="narrationAudio" hidden></audio>
+            <div class="info-sections">
+                <div class="info-tabs">
+                    <button class="tab-btn active" data-tab="algorithm">Algorithm</button>
+                    <button class="tab-btn" data-tab="approach">Detailed Approach</button>
+                    <button class="tab-btn" data-tab="applications">Real-life Applications</button>
+                </div>
+                <div class="info-content">
+                    <div id="algorithm-tab" class="tab-content active">
+                        <h3>Algorithm Implementation</h3>
+                        <pre id="algorithmCode"></pre>
+                    </div>
+                    <div id="approach-tab" class="tab-content">
+                        <h3>Step-by-Step Explanation</h3>
+                        <div id="approachText" class="explanation-text"></div>
+                    </div>
+                    <div id="applications-tab" class="tab-content">
+                        <h3>Practical Applications</h3>
+                        <div id="applicationsText" class="explanation-text"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
